@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="pg.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h2>ProjectPro</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-folder"></i>
+                <span>Projects</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-list-check"></i>
+                <span>Tasks</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Calendar</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header>
+
+            <div class="search">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search Project">
+
+            </div>
+
+            <div class="header-right">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/150?img=8">
+
+                    <div>
+
+                        <h4>John Smith</h4>
+
+                        <p>Administrator</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <div>
+
+                <h1>Welcome Back 👋</h1>
+
+                <p>
+                    Manage your projects efficiently with real-time analytics.
+                </p>
+
+            </div>
+
+            <button>
+
+                + Create Project
+
+            </button>
+
+        </section>
+
+        <!-- Dashboard Cards -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <h2>25</h2>
+
+                <p>Total Projects</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-check"></i>
+
+                <h2>18</h2>
+
+                <p>Completed</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-spinner"></i>
+
+                <h2>6</h2>
+
+                <p>Running</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2>32</h2>
+
+                <p>Employees</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h2>158</h2>
+
+                <p>Total Tasks</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h2>14</h2>
+
+                <p>Pending Tasks</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <h2>89%</h2>
+
+                <p>Productivity</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                <h2>₹4.8L</h2>
+
+                <p>Revenue</p>
+
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+
+        <section class="charts">
+
+            <div class="chart-box">
+
+                <h3>Monthly Performance</h3>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+            <div class="chart-box">
+
+                <h3>Task Distribution</h3>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- Lower Section -->
+
+        <section class="bottom">
+
+            <!-- Projects -->
+
+            <div class="projects">
+
+                <h3>Recent Projects</h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Project</th>
+
+                            <th>Manager</th>
+
+                            <th>Status</th>
+
+                            <th>Progress</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Website Design</td>
+
+                            <td>John</td>
+
+                            <td>
+                                <span class="green">
+                                    Completed
+                                </span>
+                            </td>
+
+                            <td>100%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Mobile App</td>
+
+                            <td>Emma</td>
+
+                            <td>
+                                <span class="orange">
+                                    Running
+                                </span>
+                            </td>
+
+                            <td>75%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>AI Dashboard</td>
+
+                            <td>David</td>
+
+                            <td>
+                                <span class="red">
+                                    Pending
+                                </span>
+                            </td>
+
+                            <td>40%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>E-Commerce</td>
+
+                            <td>William</td>
+
+                            <td>
+                                <span class="orange">
+                                    Running
+                                </span>
+                            </td>
+
+                            <td>65%</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Activities -->
+
+            <div class="activity">
+
+                <h3>Recent Activities</h3>
+
+                <ul>
+
+                    <li>
+                        ✅ John completed Login Page
+                    </li>
+
+                    <li>
+                        📁 Emma created CRM Project
+                    </li>
+
+                    <li>
+                        📅 Meeting at 4 PM
+                    </li>
+
+                    <li>
+                        📊 Dashboard Updated
+                    </li>
+
+                    <li>
+                        🚀 New Employee Joined
+                    </li>
+
+                    <li>
+                        📝 Task Assigned to David
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+                <!-- ================= CALENDAR ================= -->
+
+        <section class="calendar-section">
+
+            <div class="calendar-card">
+
+                <div class="calendar-header">
+
+                    <h3>Project Calendar</h3>
+
+                    <button class="view-btn">View All</button>
+
+                </div>
+
+                <div class="calendar">
+
+                    <div class="month">
+
+                        <i class="fa-solid fa-angle-left"></i>
+
+                        <h2>July 2026</h2>
+
+                        <i class="fa-solid fa-angle-right"></i>
+
+                    </div>
+
+                    <div class="weekdays">
+
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+
+                    </div>
+
+                    <div class="days">
+
+                        <div class="empty"></div>
+                        <div class="empty"></div>
+
+                        <div>1</div>
+                        <div>2</div>
+                        <div class="event">3</div>
+                        <div>4</div>
+                        <div>5</div>
+
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div class="today">9</div>
+                        <div>10</div>
+                        <div class="event">11</div>
+                        <div>12</div>
+
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div>17</div>
+                        <div>18</div>
+                        <div>19</div>
+
+                        <div>20</div>
+                        <div class="event">21</div>
+                        <div>22</div>
+                        <div>23</div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                        <div>31</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TEAM MEMBERS ================= -->
+
+        <section class="team-section">
+
+            <div class="team-card">
+
+                <div class="section-title">
+
+                    <h3>Team Members</h3>
+
+                    <button>View All</button>
+
+                </div>
+
+                <div class="team-list">
+
+                    <div class="member">
+
+                        <img src="https://i.pravatar.cc/150?img=1">
+
+                        <div>
+
+                            <h4>John Smith</h4>
+
+                            <p>Project Manager</p>
+
+                        </div>
+
+                        <span class="online"></span>
+
+                    </div>
+
+                    <div class="member">
+
+                        <img src="https://i.pravatar.cc/150?img=5">
+
+                        <div>
+
+                            <h4>Emma Watson</h4>
+
+                            <p>UI Designer</p>
+
+                        </div>
+
+                        <span class="online"></span>
+
+                    </div>
+
+                    <div class="member">
+
+                        <img src="https://i.pravatar.cc/150?img=12">
+
+                        <div>
+
+                            <h4>David Lee</h4>
+
+                            <p>Frontend Developer</p>
+
+                        </div>
+
+                        <span class="busy"></span>
+
+                    </div>
+
+                    <div class="member">
+
+                        <img src="https://i.pravatar.cc/150?img=22">
+
+                        <div>
+
+                            <h4>Olivia</h4>
+
+                            <p>Backend Developer</p>
+
+                        </div>
+
+                        <span class="offline"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="quick-actions">
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-folder-plus"></i>
+
+                <h4>New Project</h4>
+
+            </div>
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <h4>Add Employee</h4>
+
+            </div>
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h4>Create Task</h4>
+
+            </div>
+
+            <div class="action-card">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+                <h4>Schedule Meeting</h4>
+
+            </div>
+
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+
+                © 2026 ProjectPro Dashboard | Designed by Avinash
+
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ================= FLOATING BUTTON ================= -->
+
+<button class="floating-btn">
+
+    <i class="fa-solid fa-plus"></i>
+
+</button>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="pg.js"></script>
+
+</body>
+
+</html>
